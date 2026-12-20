@@ -8,15 +8,23 @@ var portfolioLogic = (() => {
   var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
     get: (a, b) => (typeof require !== "undefined" ? require : a)[b]
   }) : x)(function(x) {
-    if (typeof require !== "undefined")
-      return require.apply(this, arguments);
+    if (typeof require !== "undefined") return require.apply(this, arguments);
     throw Error('Dynamic require of "' + x + '" is not supported');
   });
-  var __esm = (fn, res) => function __init() {
-    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  var __esm = (fn, res, err) => function __init() {
+    if (err) throw err[0];
+    try {
+      return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+    } catch (e) {
+      throw err = [e], e;
+    }
   };
   var __commonJS = (cb, mod) => function __require2() {
-    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    try {
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
+    }
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
@@ -61,8 +69,7 @@ var portfolioLogic = (() => {
           throw new Error("Invalid string. Length must be a multiple of 4");
         }
         var validLen = b64.indexOf("=");
-        if (validLen === -1)
-          validLen = len2;
+        if (validLen === -1) validLen = len2;
         var placeHoldersLen = validLen === len2 ? 0 : 4 - validLen % 4;
         return [validLen, placeHoldersLen];
       }
@@ -257,16 +264,14 @@ var portfolioLogic = (() => {
       Object.defineProperty(Buffer4.prototype, "parent", {
         enumerable: true,
         get: function() {
-          if (!Buffer4.isBuffer(this))
-            return void 0;
+          if (!Buffer4.isBuffer(this)) return void 0;
           return this.buffer;
         }
       });
       Object.defineProperty(Buffer4.prototype, "offset", {
         enumerable: true,
         get: function() {
-          if (!Buffer4.isBuffer(this))
-            return void 0;
+          if (!Buffer4.isBuffer(this)) return void 0;
           return this.byteOffset;
         }
       });
@@ -318,8 +323,7 @@ var portfolioLogic = (() => {
           return Buffer4.from(valueOf, encodingOrOffset, length);
         }
         const b = fromObject(value);
-        if (b)
-          return b;
+        if (b) return b;
         if (typeof Symbol !== "undefined" && Symbol.toPrimitive != null && typeof value[Symbol.toPrimitive] === "function") {
           return Buffer4.from(value[Symbol.toPrimitive]("string"), encodingOrOffset, length);
         }
@@ -446,17 +450,14 @@ var portfolioLogic = (() => {
         return b != null && b._isBuffer === true && b !== Buffer4.prototype;
       };
       Buffer4.compare = function compare(a, b) {
-        if (isInstance(a, Uint8Array))
-          a = Buffer4.from(a, a.offset, a.byteLength);
-        if (isInstance(b, Uint8Array))
-          b = Buffer4.from(b, b.offset, b.byteLength);
+        if (isInstance(a, Uint8Array)) a = Buffer4.from(a, a.offset, a.byteLength);
+        if (isInstance(b, Uint8Array)) b = Buffer4.from(b, b.offset, b.byteLength);
         if (!Buffer4.isBuffer(a) || !Buffer4.isBuffer(b)) {
           throw new TypeError(
             'The "buf1", "buf2" arguments must be one of type Buffer or Uint8Array'
           );
         }
-        if (a === b)
-          return 0;
+        if (a === b) return 0;
         let x = a.length;
         let y = b.length;
         for (let i = 0, len = Math.min(x, y); i < len; ++i) {
@@ -466,10 +467,8 @@ var portfolioLogic = (() => {
             break;
           }
         }
-        if (x < y)
-          return -1;
-        if (y < x)
-          return 1;
+        if (x < y) return -1;
+        if (y < x) return 1;
         return 0;
       };
       Buffer4.isEncoding = function isEncoding(encoding) {
@@ -510,8 +509,7 @@ var portfolioLogic = (() => {
           let buf = list[i];
           if (isInstance(buf, Uint8Array)) {
             if (pos + buf.length > buffer.length) {
-              if (!Buffer4.isBuffer(buf))
-                buf = Buffer4.from(buf);
+              if (!Buffer4.isBuffer(buf)) buf = Buffer4.from(buf);
               buf.copy(buffer, pos);
             } else {
               Uint8Array.prototype.set.call(
@@ -543,8 +541,7 @@ var portfolioLogic = (() => {
         }
         const len = string.length;
         const mustMatch = arguments.length > 2 && arguments[2] === true;
-        if (!mustMatch && len === 0)
-          return 0;
+        if (!mustMatch && len === 0) return 0;
         let loweredCase = false;
         for (; ; ) {
           switch (encoding) {
@@ -593,8 +590,7 @@ var portfolioLogic = (() => {
         if (end <= start) {
           return "";
         }
-        if (!encoding)
-          encoding = "utf8";
+        if (!encoding) encoding = "utf8";
         while (true) {
           switch (encoding) {
             case "hex":
@@ -615,8 +611,7 @@ var portfolioLogic = (() => {
             case "utf-16le":
               return utf16leSlice(this, start, end);
             default:
-              if (loweredCase)
-                throw new TypeError("Unknown encoding: " + encoding);
+              if (loweredCase) throw new TypeError("Unknown encoding: " + encoding);
               encoding = (encoding + "").toLowerCase();
               loweredCase = true;
           }
@@ -664,26 +659,21 @@ var portfolioLogic = (() => {
       };
       Buffer4.prototype.toString = function toString() {
         const length = this.length;
-        if (length === 0)
-          return "";
-        if (arguments.length === 0)
-          return utf8Slice(this, 0, length);
+        if (length === 0) return "";
+        if (arguments.length === 0) return utf8Slice(this, 0, length);
         return slowToString.apply(this, arguments);
       };
       Buffer4.prototype.toLocaleString = Buffer4.prototype.toString;
       Buffer4.prototype.equals = function equals(b) {
-        if (!Buffer4.isBuffer(b))
-          throw new TypeError("Argument must be a Buffer");
-        if (this === b)
-          return true;
+        if (!Buffer4.isBuffer(b)) throw new TypeError("Argument must be a Buffer");
+        if (this === b) return true;
         return Buffer4.compare(this, b) === 0;
       };
       Buffer4.prototype.inspect = function inspect() {
         let str2 = "";
         const max = exports2.INSPECT_MAX_BYTES;
         str2 = this.toString("hex", 0, max).replace(/(.{2})/g, "$1 ").trim();
-        if (this.length > max)
-          str2 += " ... ";
+        if (this.length > max) str2 += " ... ";
         return "<Buffer " + str2 + ">";
       };
       if (customInspectSymbol) {
@@ -726,8 +716,7 @@ var portfolioLogic = (() => {
         end >>>= 0;
         thisStart >>>= 0;
         thisEnd >>>= 0;
-        if (this === target)
-          return 0;
+        if (this === target) return 0;
         let x = thisEnd - thisStart;
         let y = end - start;
         const len = Math.min(x, y);
@@ -740,15 +729,12 @@ var portfolioLogic = (() => {
             break;
           }
         }
-        if (x < y)
-          return -1;
-        if (y < x)
-          return 1;
+        if (x < y) return -1;
+        if (y < x) return 1;
         return 0;
       };
       function bidirectionalIndexOf(buffer, val, byteOffset, encoding, dir) {
-        if (buffer.length === 0)
-          return -1;
+        if (buffer.length === 0) return -1;
         if (typeof byteOffset === "string") {
           encoding = byteOffset;
           byteOffset = 0;
@@ -761,18 +747,13 @@ var portfolioLogic = (() => {
         if (numberIsNaN(byteOffset)) {
           byteOffset = dir ? 0 : buffer.length - 1;
         }
-        if (byteOffset < 0)
-          byteOffset = buffer.length + byteOffset;
+        if (byteOffset < 0) byteOffset = buffer.length + byteOffset;
         if (byteOffset >= buffer.length) {
-          if (dir)
-            return -1;
-          else
-            byteOffset = buffer.length - 1;
+          if (dir) return -1;
+          else byteOffset = buffer.length - 1;
         } else if (byteOffset < 0) {
-          if (dir)
-            byteOffset = 0;
-          else
-            return -1;
+          if (dir) byteOffset = 0;
+          else return -1;
         }
         if (typeof val === "string") {
           val = Buffer4.from(val, encoding);
@@ -823,19 +804,15 @@ var portfolioLogic = (() => {
           let foundIndex = -1;
           for (i = byteOffset; i < arrLength; i++) {
             if (read(arr, i) === read(val, foundIndex === -1 ? 0 : i - foundIndex)) {
-              if (foundIndex === -1)
-                foundIndex = i;
-              if (i - foundIndex + 1 === valLength)
-                return foundIndex * indexSize;
+              if (foundIndex === -1) foundIndex = i;
+              if (i - foundIndex + 1 === valLength) return foundIndex * indexSize;
             } else {
-              if (foundIndex !== -1)
-                i -= i - foundIndex;
+              if (foundIndex !== -1) i -= i - foundIndex;
               foundIndex = -1;
             }
           }
         } else {
-          if (byteOffset + valLength > arrLength)
-            byteOffset = arrLength - valLength;
+          if (byteOffset + valLength > arrLength) byteOffset = arrLength - valLength;
           for (i = byteOffset; i >= 0; i--) {
             let found = true;
             for (let j = 0; j < valLength; j++) {
@@ -844,8 +821,7 @@ var portfolioLogic = (() => {
                 break;
               }
             }
-            if (found)
-              return i;
+            if (found) return i;
           }
         }
         return -1;
@@ -877,8 +853,7 @@ var portfolioLogic = (() => {
         let i;
         for (i = 0; i < length; ++i) {
           const parsed = parseInt(string.substr(i * 2, 2), 16);
-          if (numberIsNaN(parsed))
-            return i;
+          if (numberIsNaN(parsed)) return i;
           buf[offset + i] = parsed;
         }
         return i;
@@ -908,8 +883,7 @@ var portfolioLogic = (() => {
           offset = offset >>> 0;
           if (isFinite(length)) {
             length = length >>> 0;
-            if (encoding === void 0)
-              encoding = "utf8";
+            if (encoding === void 0) encoding = "utf8";
           } else {
             encoding = length;
             length = void 0;
@@ -920,13 +894,11 @@ var portfolioLogic = (() => {
           );
         }
         const remaining = this.length - offset;
-        if (length === void 0 || length > remaining)
-          length = remaining;
+        if (length === void 0 || length > remaining) length = remaining;
         if (string.length > 0 && (length < 0 || offset < 0) || offset > this.length) {
           throw new RangeError("Attempt to write outside buffer bounds");
         }
-        if (!encoding)
-          encoding = "utf8";
+        if (!encoding) encoding = "utf8";
         let loweredCase = false;
         for (; ; ) {
           switch (encoding) {
@@ -947,8 +919,7 @@ var portfolioLogic = (() => {
             case "utf-16le":
               return ucs2Write(this, string, offset, length);
             default:
-              if (loweredCase)
-                throw new TypeError("Unknown encoding: " + encoding);
+              if (loweredCase) throw new TypeError("Unknown encoding: " + encoding);
               encoding = ("" + encoding).toLowerCase();
               loweredCase = true;
           }
@@ -1061,10 +1032,8 @@ var portfolioLogic = (() => {
       }
       function hexSlice(buf, start, end) {
         const len = buf.length;
-        if (!start || start < 0)
-          start = 0;
-        if (!end || end < 0 || end > len)
-          end = len;
+        if (!start || start < 0) start = 0;
+        if (!end || end < 0 || end > len) end = len;
         let out = "";
         for (let i = start; i < end; ++i) {
           out += hexSliceLookupTable[buf[i]];
@@ -1085,35 +1054,29 @@ var portfolioLogic = (() => {
         end = end === void 0 ? len : ~~end;
         if (start < 0) {
           start += len;
-          if (start < 0)
-            start = 0;
+          if (start < 0) start = 0;
         } else if (start > len) {
           start = len;
         }
         if (end < 0) {
           end += len;
-          if (end < 0)
-            end = 0;
+          if (end < 0) end = 0;
         } else if (end > len) {
           end = len;
         }
-        if (end < start)
-          end = start;
+        if (end < start) end = start;
         const newBuf = this.subarray(start, end);
         Object.setPrototypeOf(newBuf, Buffer4.prototype);
         return newBuf;
       };
       function checkOffset(offset, ext, length) {
-        if (offset % 1 !== 0 || offset < 0)
-          throw new RangeError("offset is not uint");
-        if (offset + ext > length)
-          throw new RangeError("Trying to access beyond buffer length");
+        if (offset % 1 !== 0 || offset < 0) throw new RangeError("offset is not uint");
+        if (offset + ext > length) throw new RangeError("Trying to access beyond buffer length");
       }
       Buffer4.prototype.readUintLE = Buffer4.prototype.readUIntLE = function readUIntLE(offset, byteLength2, noAssert) {
         offset = offset >>> 0;
         byteLength2 = byteLength2 >>> 0;
-        if (!noAssert)
-          checkOffset(offset, byteLength2, this.length);
+        if (!noAssert) checkOffset(offset, byteLength2, this.length);
         let val = this[offset];
         let mul = 1;
         let i = 0;
@@ -1137,32 +1100,27 @@ var portfolioLogic = (() => {
       };
       Buffer4.prototype.readUint8 = Buffer4.prototype.readUInt8 = function readUInt8(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 1, this.length);
+        if (!noAssert) checkOffset(offset, 1, this.length);
         return this[offset];
       };
       Buffer4.prototype.readUint16LE = Buffer4.prototype.readUInt16LE = function readUInt16LE(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 2, this.length);
+        if (!noAssert) checkOffset(offset, 2, this.length);
         return this[offset] | this[offset + 1] << 8;
       };
       Buffer4.prototype.readUint16BE = Buffer4.prototype.readUInt16BE = function readUInt16BE(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 2, this.length);
+        if (!noAssert) checkOffset(offset, 2, this.length);
         return this[offset] << 8 | this[offset + 1];
       };
       Buffer4.prototype.readUint32LE = Buffer4.prototype.readUInt32LE = function readUInt32LE(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 4, this.length);
+        if (!noAssert) checkOffset(offset, 4, this.length);
         return (this[offset] | this[offset + 1] << 8 | this[offset + 2] << 16) + this[offset + 3] * 16777216;
       };
       Buffer4.prototype.readUint32BE = Buffer4.prototype.readUInt32BE = function readUInt32BE(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 4, this.length);
+        if (!noAssert) checkOffset(offset, 4, this.length);
         return this[offset] * 16777216 + (this[offset + 1] << 16 | this[offset + 2] << 8 | this[offset + 3]);
       };
       Buffer4.prototype.readBigUInt64LE = defineBigIntMethod(function readBigUInt64LE(offset) {
@@ -1192,8 +1150,7 @@ var portfolioLogic = (() => {
       Buffer4.prototype.readIntLE = function readIntLE(offset, byteLength2, noAssert) {
         offset = offset >>> 0;
         byteLength2 = byteLength2 >>> 0;
-        if (!noAssert)
-          checkOffset(offset, byteLength2, this.length);
+        if (!noAssert) checkOffset(offset, byteLength2, this.length);
         let val = this[offset];
         let mul = 1;
         let i = 0;
@@ -1201,15 +1158,13 @@ var portfolioLogic = (() => {
           val += this[offset + i] * mul;
         }
         mul *= 128;
-        if (val >= mul)
-          val -= Math.pow(2, 8 * byteLength2);
+        if (val >= mul) val -= Math.pow(2, 8 * byteLength2);
         return val;
       };
       Buffer4.prototype.readIntBE = function readIntBE(offset, byteLength2, noAssert) {
         offset = offset >>> 0;
         byteLength2 = byteLength2 >>> 0;
-        if (!noAssert)
-          checkOffset(offset, byteLength2, this.length);
+        if (!noAssert) checkOffset(offset, byteLength2, this.length);
         let i = byteLength2;
         let mul = 1;
         let val = this[offset + --i];
@@ -1217,42 +1172,35 @@ var portfolioLogic = (() => {
           val += this[offset + --i] * mul;
         }
         mul *= 128;
-        if (val >= mul)
-          val -= Math.pow(2, 8 * byteLength2);
+        if (val >= mul) val -= Math.pow(2, 8 * byteLength2);
         return val;
       };
       Buffer4.prototype.readInt8 = function readInt8(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 1, this.length);
-        if (!(this[offset] & 128))
-          return this[offset];
+        if (!noAssert) checkOffset(offset, 1, this.length);
+        if (!(this[offset] & 128)) return this[offset];
         return (255 - this[offset] + 1) * -1;
       };
       Buffer4.prototype.readInt16LE = function readInt16LE(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 2, this.length);
+        if (!noAssert) checkOffset(offset, 2, this.length);
         const val = this[offset] | this[offset + 1] << 8;
         return val & 32768 ? val | 4294901760 : val;
       };
       Buffer4.prototype.readInt16BE = function readInt16BE(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 2, this.length);
+        if (!noAssert) checkOffset(offset, 2, this.length);
         const val = this[offset + 1] | this[offset] << 8;
         return val & 32768 ? val | 4294901760 : val;
       };
       Buffer4.prototype.readInt32LE = function readInt32LE(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 4, this.length);
+        if (!noAssert) checkOffset(offset, 4, this.length);
         return this[offset] | this[offset + 1] << 8 | this[offset + 2] << 16 | this[offset + 3] << 24;
       };
       Buffer4.prototype.readInt32BE = function readInt32BE(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 4, this.length);
+        if (!noAssert) checkOffset(offset, 4, this.length);
         return this[offset] << 24 | this[offset + 1] << 16 | this[offset + 2] << 8 | this[offset + 3];
       };
       Buffer4.prototype.readBigInt64LE = defineBigIntMethod(function readBigInt64LE(offset) {
@@ -1280,35 +1228,28 @@ var portfolioLogic = (() => {
       });
       Buffer4.prototype.readFloatLE = function readFloatLE(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 4, this.length);
+        if (!noAssert) checkOffset(offset, 4, this.length);
         return ieee754.read(this, offset, true, 23, 4);
       };
       Buffer4.prototype.readFloatBE = function readFloatBE(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 4, this.length);
+        if (!noAssert) checkOffset(offset, 4, this.length);
         return ieee754.read(this, offset, false, 23, 4);
       };
       Buffer4.prototype.readDoubleLE = function readDoubleLE(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 8, this.length);
+        if (!noAssert) checkOffset(offset, 8, this.length);
         return ieee754.read(this, offset, true, 52, 8);
       };
       Buffer4.prototype.readDoubleBE = function readDoubleBE(offset, noAssert) {
         offset = offset >>> 0;
-        if (!noAssert)
-          checkOffset(offset, 8, this.length);
+        if (!noAssert) checkOffset(offset, 8, this.length);
         return ieee754.read(this, offset, false, 52, 8);
       };
       function checkInt(buf, value, offset, ext, max, min) {
-        if (!Buffer4.isBuffer(buf))
-          throw new TypeError('"buffer" argument must be a Buffer instance');
-        if (value > max || value < min)
-          throw new RangeError('"value" argument is out of bounds');
-        if (offset + ext > buf.length)
-          throw new RangeError("Index out of range");
+        if (!Buffer4.isBuffer(buf)) throw new TypeError('"buffer" argument must be a Buffer instance');
+        if (value > max || value < min) throw new RangeError('"value" argument is out of bounds');
+        if (offset + ext > buf.length) throw new RangeError("Index out of range");
       }
       Buffer4.prototype.writeUintLE = Buffer4.prototype.writeUIntLE = function writeUIntLE(value, offset, byteLength2, noAssert) {
         value = +value;
@@ -1345,16 +1286,14 @@ var portfolioLogic = (() => {
       Buffer4.prototype.writeUint8 = Buffer4.prototype.writeUInt8 = function writeUInt8(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
-        if (!noAssert)
-          checkInt(this, value, offset, 1, 255, 0);
+        if (!noAssert) checkInt(this, value, offset, 1, 255, 0);
         this[offset] = value & 255;
         return offset + 1;
       };
       Buffer4.prototype.writeUint16LE = Buffer4.prototype.writeUInt16LE = function writeUInt16LE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
-        if (!noAssert)
-          checkInt(this, value, offset, 2, 65535, 0);
+        if (!noAssert) checkInt(this, value, offset, 2, 65535, 0);
         this[offset] = value & 255;
         this[offset + 1] = value >>> 8;
         return offset + 2;
@@ -1362,8 +1301,7 @@ var portfolioLogic = (() => {
       Buffer4.prototype.writeUint16BE = Buffer4.prototype.writeUInt16BE = function writeUInt16BE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
-        if (!noAssert)
-          checkInt(this, value, offset, 2, 65535, 0);
+        if (!noAssert) checkInt(this, value, offset, 2, 65535, 0);
         this[offset] = value >>> 8;
         this[offset + 1] = value & 255;
         return offset + 2;
@@ -1371,8 +1309,7 @@ var portfolioLogic = (() => {
       Buffer4.prototype.writeUint32LE = Buffer4.prototype.writeUInt32LE = function writeUInt32LE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
-        if (!noAssert)
-          checkInt(this, value, offset, 4, 4294967295, 0);
+        if (!noAssert) checkInt(this, value, offset, 4, 4294967295, 0);
         this[offset + 3] = value >>> 24;
         this[offset + 2] = value >>> 16;
         this[offset + 1] = value >>> 8;
@@ -1382,8 +1319,7 @@ var portfolioLogic = (() => {
       Buffer4.prototype.writeUint32BE = Buffer4.prototype.writeUInt32BE = function writeUInt32BE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
-        if (!noAssert)
-          checkInt(this, value, offset, 4, 4294967295, 0);
+        if (!noAssert) checkInt(this, value, offset, 4, 4294967295, 0);
         this[offset] = value >>> 24;
         this[offset + 1] = value >>> 16;
         this[offset + 2] = value >>> 8;
@@ -1477,18 +1413,15 @@ var portfolioLogic = (() => {
       Buffer4.prototype.writeInt8 = function writeInt8(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
-        if (!noAssert)
-          checkInt(this, value, offset, 1, 127, -128);
-        if (value < 0)
-          value = 255 + value + 1;
+        if (!noAssert) checkInt(this, value, offset, 1, 127, -128);
+        if (value < 0) value = 255 + value + 1;
         this[offset] = value & 255;
         return offset + 1;
       };
       Buffer4.prototype.writeInt16LE = function writeInt16LE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
-        if (!noAssert)
-          checkInt(this, value, offset, 2, 32767, -32768);
+        if (!noAssert) checkInt(this, value, offset, 2, 32767, -32768);
         this[offset] = value & 255;
         this[offset + 1] = value >>> 8;
         return offset + 2;
@@ -1496,8 +1429,7 @@ var portfolioLogic = (() => {
       Buffer4.prototype.writeInt16BE = function writeInt16BE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
-        if (!noAssert)
-          checkInt(this, value, offset, 2, 32767, -32768);
+        if (!noAssert) checkInt(this, value, offset, 2, 32767, -32768);
         this[offset] = value >>> 8;
         this[offset + 1] = value & 255;
         return offset + 2;
@@ -1505,8 +1437,7 @@ var portfolioLogic = (() => {
       Buffer4.prototype.writeInt32LE = function writeInt32LE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
-        if (!noAssert)
-          checkInt(this, value, offset, 4, 2147483647, -2147483648);
+        if (!noAssert) checkInt(this, value, offset, 4, 2147483647, -2147483648);
         this[offset] = value & 255;
         this[offset + 1] = value >>> 8;
         this[offset + 2] = value >>> 16;
@@ -1516,10 +1447,8 @@ var portfolioLogic = (() => {
       Buffer4.prototype.writeInt32BE = function writeInt32BE(value, offset, noAssert) {
         value = +value;
         offset = offset >>> 0;
-        if (!noAssert)
-          checkInt(this, value, offset, 4, 2147483647, -2147483648);
-        if (value < 0)
-          value = 4294967295 + value + 1;
+        if (!noAssert) checkInt(this, value, offset, 4, 2147483647, -2147483648);
+        if (value < 0) value = 4294967295 + value + 1;
         this[offset] = value >>> 24;
         this[offset + 1] = value >>> 16;
         this[offset + 2] = value >>> 8;
@@ -1533,10 +1462,8 @@ var portfolioLogic = (() => {
         return wrtBigUInt64BE(this, value, offset, -BigInt("0x8000000000000000"), BigInt("0x7fffffffffffffff"));
       });
       function checkIEEE754(buf, value, offset, ext, max, min) {
-        if (offset + ext > buf.length)
-          throw new RangeError("Index out of range");
-        if (offset < 0)
-          throw new RangeError("Index out of range");
+        if (offset + ext > buf.length) throw new RangeError("Index out of range");
+        if (offset < 0) throw new RangeError("Index out of range");
       }
       function writeFloat(buf, value, offset, littleEndian, noAssert) {
         value = +value;
@@ -1569,31 +1496,20 @@ var portfolioLogic = (() => {
         return writeDouble(this, value, offset, false, noAssert);
       };
       Buffer4.prototype.copy = function copy(target, targetStart, start, end) {
-        if (!Buffer4.isBuffer(target))
-          throw new TypeError("argument should be a Buffer");
-        if (!start)
-          start = 0;
-        if (!end && end !== 0)
-          end = this.length;
-        if (targetStart >= target.length)
-          targetStart = target.length;
-        if (!targetStart)
-          targetStart = 0;
-        if (end > 0 && end < start)
-          end = start;
-        if (end === start)
-          return 0;
-        if (target.length === 0 || this.length === 0)
-          return 0;
+        if (!Buffer4.isBuffer(target)) throw new TypeError("argument should be a Buffer");
+        if (!start) start = 0;
+        if (!end && end !== 0) end = this.length;
+        if (targetStart >= target.length) targetStart = target.length;
+        if (!targetStart) targetStart = 0;
+        if (end > 0 && end < start) end = start;
+        if (end === start) return 0;
+        if (target.length === 0 || this.length === 0) return 0;
         if (targetStart < 0) {
           throw new RangeError("targetStart out of bounds");
         }
-        if (start < 0 || start >= this.length)
-          throw new RangeError("Index out of range");
-        if (end < 0)
-          throw new RangeError("sourceEnd out of bounds");
-        if (end > this.length)
-          end = this.length;
+        if (start < 0 || start >= this.length) throw new RangeError("Index out of range");
+        if (end < 0) throw new RangeError("sourceEnd out of bounds");
+        if (end > this.length) end = this.length;
         if (target.length - targetStart < end - start) {
           end = target.length - targetStart + start;
         }
@@ -1644,8 +1560,7 @@ var portfolioLogic = (() => {
         }
         start = start >>> 0;
         end = end === void 0 ? this.length : end >>> 0;
-        if (!val)
-          val = 0;
+        if (!val) val = 0;
         let i;
         if (typeof val === "number") {
           for (i = start; i < end; ++i) {
@@ -1784,8 +1699,7 @@ var portfolioLogic = (() => {
       function base64clean(str2) {
         str2 = str2.split("=")[0];
         str2 = str2.trim().replace(INVALID_BASE64_RE, "");
-        if (str2.length < 2)
-          return "";
+        if (str2.length < 2) return "";
         while (str2.length % 4 !== 0) {
           str2 = str2 + "=";
         }
@@ -1802,51 +1716,43 @@ var portfolioLogic = (() => {
           if (codePoint > 55295 && codePoint < 57344) {
             if (!leadSurrogate) {
               if (codePoint > 56319) {
-                if ((units -= 3) > -1)
-                  bytes.push(239, 191, 189);
+                if ((units -= 3) > -1) bytes.push(239, 191, 189);
                 continue;
               } else if (i + 1 === length) {
-                if ((units -= 3) > -1)
-                  bytes.push(239, 191, 189);
+                if ((units -= 3) > -1) bytes.push(239, 191, 189);
                 continue;
               }
               leadSurrogate = codePoint;
               continue;
             }
             if (codePoint < 56320) {
-              if ((units -= 3) > -1)
-                bytes.push(239, 191, 189);
+              if ((units -= 3) > -1) bytes.push(239, 191, 189);
               leadSurrogate = codePoint;
               continue;
             }
             codePoint = (leadSurrogate - 55296 << 10 | codePoint - 56320) + 65536;
           } else if (leadSurrogate) {
-            if ((units -= 3) > -1)
-              bytes.push(239, 191, 189);
+            if ((units -= 3) > -1) bytes.push(239, 191, 189);
           }
           leadSurrogate = null;
           if (codePoint < 128) {
-            if ((units -= 1) < 0)
-              break;
+            if ((units -= 1) < 0) break;
             bytes.push(codePoint);
           } else if (codePoint < 2048) {
-            if ((units -= 2) < 0)
-              break;
+            if ((units -= 2) < 0) break;
             bytes.push(
               codePoint >> 6 | 192,
               codePoint & 63 | 128
             );
           } else if (codePoint < 65536) {
-            if ((units -= 3) < 0)
-              break;
+            if ((units -= 3) < 0) break;
             bytes.push(
               codePoint >> 12 | 224,
               codePoint >> 6 & 63 | 128,
               codePoint & 63 | 128
             );
           } else if (codePoint < 1114112) {
-            if ((units -= 4) < 0)
-              break;
+            if ((units -= 4) < 0) break;
             bytes.push(
               codePoint >> 18 | 240,
               codePoint >> 12 & 63 | 128,
@@ -1870,8 +1776,7 @@ var portfolioLogic = (() => {
         let c, hi, lo;
         const byteArray = [];
         for (let i = 0; i < str2.length; ++i) {
-          if ((units -= 2) < 0)
-            break;
+          if ((units -= 2) < 0) break;
           c = str2.charCodeAt(i);
           hi = c >> 8;
           lo = c % 256;
@@ -1886,8 +1791,7 @@ var portfolioLogic = (() => {
       function blitBuffer(src, dst, offset, length) {
         let i;
         for (i = 0; i < length; ++i) {
-          if (i + offset >= dst.length || i >= src.length)
-            break;
+          if (i + offset >= dst.length || i >= src.length) break;
           dst[i + offset] = src[i];
         }
         return i;
@@ -1898,7 +1802,7 @@ var portfolioLogic = (() => {
       function numberIsNaN(obj) {
         return obj !== obj;
       }
-      var hexSliceLookupTable = function() {
+      var hexSliceLookupTable = (function() {
         const alphabet = "0123456789abcdef";
         const table = new Array(256);
         for (let i = 0; i < 16; ++i) {
@@ -1908,7 +1812,7 @@ var portfolioLogic = (() => {
           }
         }
         return table;
-      }();
+      })();
       function defineBigIntMethod(fn) {
         return typeof BigInt === "undefined" ? BufferBigIntNotDefined : fn;
       }
@@ -1945,39 +1849,28 @@ var portfolioLogic = (() => {
       init_polyfills();
       var toString = Object.prototype.toString;
       module2.exports = function kindOf(val) {
-        if (val === void 0)
-          return "undefined";
-        if (val === null)
-          return "null";
+        if (val === void 0) return "undefined";
+        if (val === null) return "null";
         var type = typeof val;
-        if (type === "boolean")
-          return "boolean";
-        if (type === "string")
-          return "string";
-        if (type === "number")
-          return "number";
-        if (type === "symbol")
-          return "symbol";
+        if (type === "boolean") return "boolean";
+        if (type === "string") return "string";
+        if (type === "number") return "number";
+        if (type === "symbol") return "symbol";
         if (type === "function") {
           return isGeneratorFn(val) ? "generatorfunction" : "function";
         }
-        if (isArray(val))
-          return "array";
-        if (isBuffer(val))
-          return "buffer";
-        if (isArguments(val))
-          return "arguments";
-        if (isDate(val))
-          return "date";
-        if (isError(val))
-          return "error";
-        if (isRegexp(val))
-          return "regexp";
+        if (isArray(val)) return "array";
+        if (isBuffer(val)) return "buffer";
+        if (isArguments(val)) return "arguments";
+        if (isDate(val)) return "date";
+        if (isError(val)) return "error";
+        if (isRegexp(val)) return "regexp";
         switch (ctorName(val)) {
           case "Symbol":
             return "symbol";
           case "Promise":
             return "promise";
+          // Set, Map, WeakSet, WeakMap
           case "WeakMap":
             return "weakmap";
           case "WeakSet":
@@ -1986,16 +1879,19 @@ var portfolioLogic = (() => {
             return "map";
           case "Set":
             return "set";
+          // 8-bit typed arrays
           case "Int8Array":
             return "int8array";
           case "Uint8Array":
             return "uint8array";
           case "Uint8ClampedArray":
             return "uint8clampedarray";
+          // 16-bit typed arrays
           case "Int16Array":
             return "int16array";
           case "Uint16Array":
             return "uint16array";
+          // 32-bit typed arrays
           case "Int32Array":
             return "int32array";
           case "Uint32Array":
@@ -2012,6 +1908,7 @@ var portfolioLogic = (() => {
         switch (type) {
           case "[object Object]":
             return "object";
+          // iterators
           case "[object Map Iterator]":
             return "mapiterator";
           case "[object Set Iterator]":
@@ -2027,21 +1924,18 @@ var portfolioLogic = (() => {
         return typeof val.constructor === "function" ? val.constructor.name : null;
       }
       function isArray(val) {
-        if (Array.isArray)
-          return Array.isArray(val);
+        if (Array.isArray) return Array.isArray(val);
         return val instanceof Array;
       }
       function isError(val) {
         return val instanceof Error || typeof val.message === "string" && val.constructor && typeof val.constructor.stackTraceLimit === "number";
       }
       function isDate(val) {
-        if (val instanceof Date)
-          return true;
+        if (val instanceof Date) return true;
         return typeof val.toDateString === "function" && typeof val.getDate === "function" && typeof val.setDate === "function";
       }
       function isRegexp(val) {
-        if (val instanceof RegExp)
-          return true;
+        if (val instanceof RegExp) return true;
         return typeof val.flags === "string" && typeof val.ignoreCase === "boolean" && typeof val.multiline === "boolean" && typeof val.global === "boolean";
       }
       function isGeneratorFn(name, val) {
@@ -2234,10 +2128,8 @@ var portfolioLogic = (() => {
         return typeof subject === "object" && subject !== null;
       }
       function toArray(sequence) {
-        if (Array.isArray(sequence))
-          return sequence;
-        else if (isNothing(sequence))
-          return [];
+        if (Array.isArray(sequence)) return sequence;
+        else if (isNothing(sequence)) return [];
         return [sequence];
       }
       function extend(target, source) {
@@ -2316,8 +2208,7 @@ var portfolioLogic = (() => {
       }
       Mark.prototype.getSnippet = function getSnippet(indent, maxLength) {
         var head, start, tail, end, snippet;
-        if (!this.buffer)
-          return null;
+        if (!this.buffer) return null;
         indent = indent || 4;
         maxLength = maxLength || 75;
         head = "";
@@ -2578,8 +2469,7 @@ var portfolioLogic = (() => {
       init_polyfills();
       var Type = require_type();
       function resolveYamlNull(data) {
-        if (data === null)
-          return true;
+        if (data === null) return true;
         var max = data.length;
         return max === 1 && data === "~" || max === 4 && (data === "null" || data === "Null" || data === "NULL");
       }
@@ -2620,8 +2510,7 @@ var portfolioLogic = (() => {
       init_polyfills();
       var Type = require_type();
       function resolveYamlBoolean(data) {
-        if (data === null)
-          return false;
+        if (data === null) return false;
         var max = data.length;
         return max === 4 && (data === "true" || data === "True" || data === "TRUE") || max === 5 && (data === "false" || data === "False" || data === "FALSE");
       }
@@ -2669,27 +2558,22 @@ var portfolioLogic = (() => {
         return 48 <= c && c <= 57;
       }
       function resolveYamlInteger(data) {
-        if (data === null)
-          return false;
+        if (data === null) return false;
         var max = data.length, index = 0, hasDigits = false, ch;
-        if (!max)
-          return false;
+        if (!max) return false;
         ch = data[index];
         if (ch === "-" || ch === "+") {
           ch = data[++index];
         }
         if (ch === "0") {
-          if (index + 1 === max)
-            return true;
+          if (index + 1 === max) return true;
           ch = data[++index];
           if (ch === "b") {
             index++;
             for (; index < max; index++) {
               ch = data[index];
-              if (ch === "_")
-                continue;
-              if (ch !== "0" && ch !== "1")
-                return false;
+              if (ch === "_") continue;
+              if (ch !== "0" && ch !== "1") return false;
               hasDigits = true;
             }
             return hasDigits && ch !== "_";
@@ -2698,41 +2582,32 @@ var portfolioLogic = (() => {
             index++;
             for (; index < max; index++) {
               ch = data[index];
-              if (ch === "_")
-                continue;
-              if (!isHexCode(data.charCodeAt(index)))
-                return false;
+              if (ch === "_") continue;
+              if (!isHexCode(data.charCodeAt(index))) return false;
               hasDigits = true;
             }
             return hasDigits && ch !== "_";
           }
           for (; index < max; index++) {
             ch = data[index];
-            if (ch === "_")
-              continue;
-            if (!isOctCode(data.charCodeAt(index)))
-              return false;
+            if (ch === "_") continue;
+            if (!isOctCode(data.charCodeAt(index))) return false;
             hasDigits = true;
           }
           return hasDigits && ch !== "_";
         }
-        if (ch === "_")
-          return false;
+        if (ch === "_") return false;
         for (; index < max; index++) {
           ch = data[index];
-          if (ch === "_")
-            continue;
-          if (ch === ":")
-            break;
+          if (ch === "_") continue;
+          if (ch === ":") break;
           if (!isDecCode(data.charCodeAt(index))) {
             return false;
           }
           hasDigits = true;
         }
-        if (!hasDigits || ch === "_")
-          return false;
-        if (ch !== ":")
-          return true;
+        if (!hasDigits || ch === "_") return false;
+        if (ch !== ":") return true;
         return /^(:[0-5]?[0-9])+$/.test(data.slice(index));
       }
       function constructYamlInteger(data) {
@@ -2742,18 +2617,14 @@ var portfolioLogic = (() => {
         }
         ch = value[0];
         if (ch === "-" || ch === "+") {
-          if (ch === "-")
-            sign = -1;
+          if (ch === "-") sign = -1;
           value = value.slice(1);
           ch = value[0];
         }
-        if (value === "0")
-          return 0;
+        if (value === "0") return 0;
         if (ch === "0") {
-          if (value[1] === "b")
-            return sign * parseInt(value.slice(2), 2);
-          if (value[1] === "x")
-            return sign * parseInt(value, 16);
+          if (value[1] === "b") return sign * parseInt(value.slice(2), 2);
+          if (value[1] === "x") return sign * parseInt(value, 16);
           return sign * parseInt(value, 8);
         }
         if (value.indexOf(":") !== -1) {
@@ -2816,8 +2687,7 @@ var portfolioLogic = (() => {
         "^(?:[-+]?(?:0|[1-9][0-9_]*)(?:\\.[0-9_]*)?(?:[eE][-+]?[0-9]+)?|\\.[0-9_]+(?:[eE][-+]?[0-9]+)?|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*|[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$"
       );
       function resolveYamlFloat(data) {
-        if (data === null)
-          return false;
+        if (data === null) return false;
         if (!YAML_FLOAT_PATTERN.test(data) || // Quick hack to not allow integers end with `_`
         // Probably should update regexp & check speed
         data[data.length - 1] === "_") {
@@ -2948,21 +2818,16 @@ var portfolioLogic = (() => {
         "^([0-9][0-9][0-9][0-9])-([0-9][0-9]?)-([0-9][0-9]?)(?:[Tt]|[ \\t]+)([0-9][0-9]?):([0-9][0-9]):([0-9][0-9])(?:\\.([0-9]*))?(?:[ \\t]*(Z|([-+])([0-9][0-9]?)(?::([0-9][0-9]))?))?$"
       );
       function resolveYamlTimestamp(data) {
-        if (data === null)
-          return false;
-        if (YAML_DATE_REGEXP.exec(data) !== null)
-          return true;
-        if (YAML_TIMESTAMP_REGEXP.exec(data) !== null)
-          return true;
+        if (data === null) return false;
+        if (YAML_DATE_REGEXP.exec(data) !== null) return true;
+        if (YAML_TIMESTAMP_REGEXP.exec(data) !== null) return true;
         return false;
       }
       function constructYamlTimestamp(data) {
         var match, year, month, day, hour, minute, second, fraction = 0, delta = null, tz_hour, tz_minute, date;
         match = YAML_DATE_REGEXP.exec(data);
-        if (match === null)
-          match = YAML_TIMESTAMP_REGEXP.exec(data);
-        if (match === null)
-          throw new Error("Date resolve error");
+        if (match === null) match = YAML_TIMESTAMP_REGEXP.exec(data);
+        if (match === null) throw new Error("Date resolve error");
         year = +match[1];
         month = +match[2] - 1;
         day = +match[3];
@@ -2983,12 +2848,10 @@ var portfolioLogic = (() => {
           tz_hour = +match[10];
           tz_minute = +(match[11] || 0);
           delta = (tz_hour * 60 + tz_minute) * 6e4;
-          if (match[9] === "-")
-            delta = -delta;
+          if (match[9] === "-") delta = -delta;
         }
         date = new Date(Date.UTC(year, month, day, hour, minute, second, fraction));
-        if (delta)
-          date.setTime(date.getTime() - delta);
+        if (delta) date.setTime(date.getTime() - delta);
         return date;
       }
       function representYamlTimestamp(object) {
@@ -3035,15 +2898,12 @@ var portfolioLogic = (() => {
       var Type = require_type();
       var BASE64_MAP = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\n\r";
       function resolveYamlBinary(data) {
-        if (data === null)
-          return false;
+        if (data === null) return false;
         var code, idx, bitlen = 0, max = data.length, map = BASE64_MAP;
         for (idx = 0; idx < max; idx++) {
           code = map.indexOf(data.charAt(idx));
-          if (code > 64)
-            continue;
-          if (code < 0)
-            return false;
+          if (code > 64) continue;
+          if (code < 0) return false;
           bitlen += 6;
         }
         return bitlen % 8 === 0;
@@ -3126,28 +2986,21 @@ var portfolioLogic = (() => {
       var _hasOwnProperty = Object.prototype.hasOwnProperty;
       var _toString = Object.prototype.toString;
       function resolveYamlOmap(data) {
-        if (data === null)
-          return true;
-        var objectKeys = [], index, length, pair, pairKey, pairHasKey, object = data;
+        if (data === null) return true;
+        var objectKeys = {}, index, length, pair, pairKey, pairHasKey, object = data;
         for (index = 0, length = object.length; index < length; index += 1) {
           pair = object[index];
           pairHasKey = false;
-          if (_toString.call(pair) !== "[object Object]")
-            return false;
+          if (_toString.call(pair) !== "[object Object]") return false;
           for (pairKey in pair) {
             if (_hasOwnProperty.call(pair, pairKey)) {
-              if (!pairHasKey)
-                pairHasKey = true;
-              else
-                return false;
+              if (!pairHasKey) pairHasKey = true;
+              else return false;
             }
           }
-          if (!pairHasKey)
-            return false;
-          if (objectKeys.indexOf(pairKey) === -1)
-            objectKeys.push(pairKey);
-          else
-            return false;
+          if (!pairHasKey) return false;
+          if (_hasOwnProperty.call(objectKeys, pairKey)) return false;
+          Object.defineProperty(objectKeys, pairKey, { value: true });
         }
         return true;
       }
@@ -3170,24 +3023,20 @@ var portfolioLogic = (() => {
       var Type = require_type();
       var _toString = Object.prototype.toString;
       function resolveYamlPairs(data) {
-        if (data === null)
-          return true;
+        if (data === null) return true;
         var index, length, pair, keys, result, object = data;
         result = new Array(object.length);
         for (index = 0, length = object.length; index < length; index += 1) {
           pair = object[index];
-          if (_toString.call(pair) !== "[object Object]")
-            return false;
+          if (_toString.call(pair) !== "[object Object]") return false;
           keys = Object.keys(pair);
-          if (keys.length !== 1)
-            return false;
+          if (keys.length !== 1) return false;
           result[index] = [keys[0], pair[keys[0]]];
         }
         return true;
       }
       function constructYamlPairs(data) {
-        if (data === null)
-          return [];
+        if (data === null) return [];
         var index, length, pair, keys, result, object = data;
         result = new Array(object.length);
         for (index = 0, length = object.length; index < length; index += 1) {
@@ -3213,13 +3062,11 @@ var portfolioLogic = (() => {
       var Type = require_type();
       var _hasOwnProperty = Object.prototype.hasOwnProperty;
       function resolveYamlSet(data) {
-        if (data === null)
-          return true;
+        if (data === null) return true;
         var key, object = data;
         for (key in object) {
           if (_hasOwnProperty.call(object, key)) {
-            if (object[key] !== null)
-              return false;
+            if (object[key] !== null) return false;
           }
         }
         return true;
@@ -3294,38 +3141,29 @@ var portfolioLogic = (() => {
       init_polyfills();
       var Type = require_type();
       function resolveJavascriptRegExp(data) {
-        if (data === null)
-          return false;
-        if (data.length === 0)
-          return false;
+        if (data === null) return false;
+        if (data.length === 0) return false;
         var regexp = data, tail = /\/([gim]*)$/.exec(data), modifiers = "";
         if (regexp[0] === "/") {
-          if (tail)
-            modifiers = tail[1];
-          if (modifiers.length > 3)
-            return false;
-          if (regexp[regexp.length - modifiers.length - 1] !== "/")
-            return false;
+          if (tail) modifiers = tail[1];
+          if (modifiers.length > 3) return false;
+          if (regexp[regexp.length - modifiers.length - 1] !== "/") return false;
         }
         return true;
       }
       function constructJavascriptRegExp(data) {
         var regexp = data, tail = /\/([gim]*)$/.exec(data), modifiers = "";
         if (regexp[0] === "/") {
-          if (tail)
-            modifiers = tail[1];
+          if (tail) modifiers = tail[1];
           regexp = regexp.slice(1, regexp.length - modifiers.length - 1);
         }
         return new RegExp(regexp, modifiers);
       }
       function representJavascriptRegExp(object) {
         var result = "/" + object.source + "/";
-        if (object.global)
-          result += "g";
-        if (object.multiline)
-          result += "m";
-        if (object.ignoreCase)
-          result += "i";
+        if (object.global) result += "g";
+        if (object.multiline) result += "m";
+        if (object.ignoreCase) result += "i";
         return result;
       }
       function isRegExp(object) {
@@ -3351,14 +3189,12 @@ var portfolioLogic = (() => {
         _require = __require;
         esprima = _require("esprima");
       } catch (_) {
-        if (typeof window !== "undefined")
-          esprima = window.esprima;
+        if (typeof window !== "undefined") esprima = window.esprima;
       }
       var _require;
       var Type = require_type();
       function resolveJavascriptFunction(data) {
-        if (data === null)
-          return false;
+        if (data === null) return false;
         try {
           var source = "(" + data + ")", ast = esprima.parse(source, { range: true });
           if (ast.type !== "Program" || ast.body.length !== 1 || ast.body[0].type !== "ExpressionStatement" || ast.body[0].expression.type !== "ArrowFunctionExpression" && ast.body[0].expression.type !== "FunctionExpression") {
@@ -3436,6 +3272,8 @@ var portfolioLogic = (() => {
       var CHOMPING_CLIP = 1;
       var CHOMPING_STRIP = 2;
       var CHOMPING_KEEP = 3;
+      var MAX_SEQ_KEY_ITEMS = 20;
+      var MAX_SEQ_KEY_LENGTH = 256;
       var PATTERN_NON_PRINTABLE = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x84\x86-\x9F\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]/;
       var PATTERN_NON_ASCII_LINE_BREAKS = /[\x85\u2028\u2029]/;
       var PATTERN_FLOW_INDICATORS = /[,\[\]\{\}]/;
@@ -3497,6 +3335,18 @@ var portfolioLogic = (() => {
           (c - 65536 & 1023) + 56320
         );
       }
+      function setProperty(object, key, value) {
+        if (key === "__proto__") {
+          Object.defineProperty(object, key, {
+            configurable: true,
+            enumerable: true,
+            writable: true,
+            value
+          });
+        } else {
+          object[key] = value;
+        }
+      }
       var simpleEscapeCheck = new Array(256);
       var simpleEscapeMap = new Array(256);
       for (i = 0; i < 256; i++) {
@@ -3512,6 +3362,7 @@ var portfolioLogic = (() => {
         this.legacy = options2["legacy"] || false;
         this.json = options2["json"] || false;
         this.listener = options2["listener"] || null;
+        this.maxTotalMergeKeys = typeof options2["maxTotalMergeKeys"] === "number" ? options2["maxTotalMergeKeys"] : 1e4;
         this.implicitTypes = this.schema.compiledImplicit;
         this.typeMap = this.schema.compiledTypeMap;
         this.length = input.length;
@@ -3519,6 +3370,7 @@ var portfolioLogic = (() => {
         this.line = 0;
         this.lineStart = 0;
         this.lineIndent = 0;
+        this.totalMergeKeys = 0;
         this.documents = [];
       }
       function generateError(state, message) {
@@ -3595,42 +3447,73 @@ var portfolioLogic = (() => {
           state.result += _result;
         }
       }
+      function chargeMergeWork(state) {
+        state.totalMergeKeys += 1;
+        if (state.maxTotalMergeKeys !== -1 && state.totalMergeKeys > state.maxTotalMergeKeys) {
+          throwError(state, "merge keys exceeded maxTotalMergeKeys (" + state.maxTotalMergeKeys + ")");
+        }
+      }
       function mergeMappings(state, destination, source, overridableKeys) {
         var sourceKeys, key, index, quantity;
         if (!common.isObject(source)) {
           throwError(state, "cannot merge mappings; the provided source object is unacceptable");
         }
+        chargeMergeWork(state);
         sourceKeys = Object.keys(source);
         for (index = 0, quantity = sourceKeys.length; index < quantity; index += 1) {
           key = sourceKeys[index];
+          chargeMergeWork(state);
           if (!_hasOwnProperty.call(destination, key)) {
-            destination[key] = source[key];
+            setProperty(destination, key, source[key]);
             overridableKeys[key] = true;
           }
         }
       }
-      function storeMappingPair(state, _result, overridableKeys, keyTag, keyNode, valueNode, startLine, startPos) {
-        var index, quantity;
-        if (Array.isArray(keyNode)) {
-          keyNode = Array.prototype.slice.call(keyNode);
-          for (index = 0, quantity = keyNode.length; index < quantity; index += 1) {
-            if (Array.isArray(keyNode[index])) {
-              throwError(state, "nested arrays are not supported inside keys");
+      function normalizeKey(key) {
+        var result, index, item, remaining, cls, part;
+        if (Array.isArray(key)) {
+          result = "";
+          for (index = 0; index < key.length; index += 1) {
+            if (index === MAX_SEQ_KEY_ITEMS || result.length === MAX_SEQ_KEY_LENGTH) return result + "...";
+            item = key[index];
+            if (Array.isArray(item)) return null;
+            if (index > 0) result += ",";
+            remaining = MAX_SEQ_KEY_LENGTH - result.length;
+            if (item === null || typeof item === "undefined") {
+              item = "";
+            } else if (typeof item === "object") {
+              cls = _class(item);
+              if (cls === "[object Object]") item = "[object Object]";
+              else if (cls === "[object Uint8Array]") item = "[Binary]";
             }
-            if (typeof keyNode === "object" && _class(keyNode[index]) === "[object Object]") {
-              keyNode[index] = "[object Object]";
-            }
+            part = String(item);
+            if (part.length > remaining) return result + part.slice(0, remaining) + "...";
+            result += part;
           }
+          return result;
         }
-        if (typeof keyNode === "object" && _class(keyNode) === "[object Object]") {
-          keyNode = "[object Object]";
+        if (typeof key === "object" && key !== null) {
+          cls = _class(key);
+          if (cls === "[object Object]") return "[object Object]";
+          if (cls === "[object Uint8Array]") return null;
         }
-        keyNode = String(keyNode);
+        return String(key);
+      }
+      function storeMappingPair(state, _result, overridableKeys, keyTag, keyNode, valueNode, startLine, startPos) {
+        var index, quantity, normalizedKey;
+        normalizedKey = normalizeKey(keyNode);
+        if (normalizedKey === null) {
+          throwError(state, Array.isArray(keyNode) ? "nested arrays are not supported inside keys" : "binary keys are not supported");
+        }
+        keyNode = normalizedKey;
         if (_result === null) {
           _result = {};
         }
         if (keyTag === "tag:yaml.org,2002:merge") {
           if (Array.isArray(valueNode)) {
+            if (valueNode.length > 100) {
+              throwError(state, "abnormal merge sequence size");
+            }
             for (index = 0, quantity = valueNode.length; index < quantity; index += 1) {
               mergeMappings(state, _result, valueNode[index], overridableKeys);
             }
@@ -3643,7 +3526,7 @@ var portfolioLogic = (() => {
             state.position = startPos || state.position;
             throwError(state, "duplicated mapping key");
           }
-          _result[keyNode] = valueNode;
+          setProperty(_result, keyNode, valueNode);
           delete overridableKeys[keyNode];
         }
         return _result;
@@ -4174,8 +4057,7 @@ var portfolioLogic = (() => {
       function readTagProperty(state) {
         var _position, isVerbatim = false, isNamed = false, tagHandle, tagName, ch;
         ch = state.input.charCodeAt(state.position);
-        if (ch !== 33)
-          return false;
+        if (ch !== 33) return false;
         if (state.tag !== null) {
           throwError(state, "duplication of a tag property");
         }
@@ -4241,8 +4123,7 @@ var portfolioLogic = (() => {
       function readAnchorProperty(state) {
         var _position, ch;
         ch = state.input.charCodeAt(state.position);
-        if (ch !== 38)
-          return false;
+        if (ch !== 38) return false;
         if (state.anchor !== null) {
           throwError(state, "duplication of an anchor property");
         }
@@ -4260,8 +4141,7 @@ var portfolioLogic = (() => {
       function readAlias(state) {
         var _position, alias, ch;
         ch = state.input.charCodeAt(state.position);
-        if (ch !== 42)
-          return false;
+        if (ch !== 42) return false;
         ch = state.input.charCodeAt(++state.position);
         _position = state.position;
         while (ch !== 0 && !is_WS_OR_EOL(ch) && !is_FLOW_INDICATOR(ch)) {
@@ -4423,16 +4303,14 @@ var portfolioLogic = (() => {
               } while (ch !== 0 && !is_EOL(ch));
               break;
             }
-            if (is_EOL(ch))
-              break;
+            if (is_EOL(ch)) break;
             _position = state.position;
             while (ch !== 0 && !is_WS_OR_EOL(ch)) {
               ch = state.input.charCodeAt(++state.position);
             }
             directiveArgs.push(state.input.slice(_position, state.position));
           }
-          if (ch !== 0)
-            readLineBreak(state);
+          if (ch !== 0) readLineBreak(state);
           if (_hasOwnProperty.call(directiveHandlers, directiveName)) {
             directiveHandlers[directiveName](state, directiveName, directiveArgs);
           } else {
@@ -4602,8 +4480,7 @@ var portfolioLogic = (() => {
       ];
       function compileStyleMap(schema, map) {
         var result, keys, index, length, tag, style, type;
-        if (map === null)
-          return {};
+        if (map === null) return {};
         result = {};
         keys = Object.keys(map);
         for (index = 0, length = keys.length; index < length; index += 1) {
@@ -4667,8 +4544,7 @@ var portfolioLogic = (() => {
             line = string.slice(position, next + 1);
             position = next + 1;
           }
-          if (line.length && line !== "\n")
-            result += ind;
+          if (line.length && line !== "\n") result += ind;
           result += line;
         }
         return result;
@@ -4754,7 +4630,7 @@ var portfolioLogic = (() => {
         return hasFoldableLine ? STYLE_FOLDED : STYLE_LITERAL;
       }
       function writeScalar(state, string, level, iskey) {
-        state.dump = function() {
+        state.dump = (function() {
           if (string.length === 0) {
             return "''";
           }
@@ -4781,7 +4657,7 @@ var portfolioLogic = (() => {
             default:
               throw new YAMLException("impossible error: invalid scalar style");
           }
-        }();
+        })();
       }
       function blockHeader(string, indentPerLevel) {
         var indentIndicator = needIndentIndicator(string) ? String(indentPerLevel) : "";
@@ -4795,12 +4671,12 @@ var portfolioLogic = (() => {
       }
       function foldString(string, width) {
         var lineRe = /(\n+)([^\n]*)/g;
-        var result = function() {
+        var result = (function() {
           var nextLF = string.indexOf("\n");
           nextLF = nextLF !== -1 ? nextLF : string.length;
           lineRe.lastIndex = nextLF;
           return foldLine(string.slice(0, nextLF), width);
-        }();
+        })();
         var prevMoreIndented = string[0] === "\n" || string[0] === " ";
         var moreIndented;
         var match;
@@ -4813,8 +4689,7 @@ var portfolioLogic = (() => {
         return result;
       }
       function foldLine(line, width) {
-        if (line === "" || line[0] === " ")
-          return line;
+        if (line === "" || line[0] === " ") return line;
         var breakRe = / [^ ]/g;
         var match;
         var start = 0, end, curr = 0, next = 0;
@@ -4859,8 +4734,7 @@ var portfolioLogic = (() => {
         var _result = "", _tag = state.tag, index, length;
         for (index = 0, length = object.length; index < length; index += 1) {
           if (writeNode(state, level, object[index], false, false)) {
-            if (index !== 0)
-              _result += "," + (!state.condenseFlow ? " " : "");
+            if (index !== 0) _result += "," + (!state.condenseFlow ? " " : "");
             _result += state.dump;
           }
         }
@@ -4889,17 +4763,14 @@ var portfolioLogic = (() => {
         var _result = "", _tag = state.tag, objectKeyList = Object.keys(object), index, length, objectKey, objectValue, pairBuffer;
         for (index = 0, length = objectKeyList.length; index < length; index += 1) {
           pairBuffer = "";
-          if (index !== 0)
-            pairBuffer += ", ";
-          if (state.condenseFlow)
-            pairBuffer += '"';
+          if (index !== 0) pairBuffer += ", ";
+          if (state.condenseFlow) pairBuffer += '"';
           objectKey = objectKeyList[index];
           objectValue = object[objectKey];
           if (!writeNode(state, level, objectKey, false, false)) {
             continue;
           }
-          if (state.dump.length > 1024)
-            pairBuffer += "? ";
+          if (state.dump.length > 1024) pairBuffer += "? ";
           pairBuffer += state.dump + (state.condenseFlow ? '"' : "") + ":" + (state.condenseFlow ? "" : " ");
           if (!writeNode(state, level, objectValue, false, false)) {
             continue;
@@ -5032,8 +4903,7 @@ var portfolioLogic = (() => {
               writeScalar(state, state.dump, level, iskey);
             }
           } else {
-            if (state.skipInvalid)
-              return false;
+            if (state.skipInvalid) return false;
             throw new YAMLException("unacceptable kind of an object to dump " + type);
           }
           if (state.tag !== null && state.tag !== "?") {
@@ -5076,10 +4946,8 @@ var portfolioLogic = (() => {
       function dump(input, options2) {
         options2 = options2 || {};
         var state = new State(options2);
-        if (!state.noRefs)
-          getDuplicateReferences(input, state);
-        if (writeNode(state, 0, input, true, true))
-          return state.dump + "\n";
+        if (!state.noRefs) getDuplicateReferences(input, state);
+        if (writeNode(state, 0, input, true, true)) return state.dump + "\n";
         return "";
       }
       function safeDump(input, options2) {
@@ -5214,8 +5082,7 @@ var portfolioLogic = (() => {
         return typeof input === "string" ? Buffer.from(input) : input;
       };
       exports2.toString = function(input) {
-        if (exports2.isBuffer(input))
-          return stripBom(String(input));
+        if (exports2.isBuffer(input)) return stripBom(String(input));
         if (typeof input !== "string") {
           throw new TypeError("expected input to be a string or buffer");
         }
@@ -5225,8 +5092,7 @@ var portfolioLogic = (() => {
         return val ? Array.isArray(val) ? val : [val] : [];
       };
       exports2.startsWith = function(str2, substr, len) {
-        if (typeof len !== "number")
-          len = substr.length;
+        if (typeof len !== "number") len = substr.length;
         return str2.slice(0, len) === substr;
       };
     }
@@ -5312,8 +5178,7 @@ var portfolioLogic = (() => {
         const str2 = file.content;
         const opts = defaults(options2);
         if (data == null) {
-          if (!opts.data)
-            return file;
+          if (!opts.data) return file;
           data = opts.data;
         }
         const language = file.language || opts.language;
@@ -5508,8 +5373,7 @@ var portfolioLogic = (() => {
       }
       matter2.engines = engines2;
       matter2.stringify = function(file, data, options2) {
-        if (typeof file === "string")
-          file = matter2(file, options2);
+        if (typeof file === "string") file = matter2(file, options2);
         return stringify(file, data, options2);
       };
       matter2.read = function(filepath, options2) {
@@ -5564,8 +5428,7 @@ var portfolioLogic = (() => {
       if (line.startsWith("Tags: ")) {
         const tags = line.replace("Tags: ", "").split("#").filter(Boolean).map((tag) => {
           const tagText = "#" + tag.trim();
-          if (!tagColors[tagText])
-            tagColors[tagText] = getRandomColor();
+          if (!tagColors[tagText]) tagColors[tagText] = getRandomColor();
           return `<span class="tag" style="background-color: ${tagColors[tagText]};">${tagText}</span>`;
         }).join(" ");
         return `<div class="tags">${tags}</div>`;
